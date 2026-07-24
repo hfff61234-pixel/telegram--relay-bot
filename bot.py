@@ -4,7 +4,7 @@ from threading import Thread
 from telegram import Update
 from telegram.ext import Application, MessageHandler, ContextTypes, filters
 
-app_web = Flask(name)
+app_web = Flask(__name__)
 
 @app_web.route("/")
 def home():
@@ -53,6 +53,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     token = os.getenv("BOT_TOKEN")
 
+    if not token:
+        raise ValueError("BOT_TOKEN 环境变量未设置")
+
     Thread(target=run_web).start()
 
     bot = Application.builder().token(token).build()
@@ -67,5 +70,5 @@ def main():
     bot.run_polling()
 
 
-if name == "main":
+if __name__ == "__main__":
     main()
